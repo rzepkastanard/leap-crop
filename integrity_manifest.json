@@ -1,0 +1,85 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "scope": "Release files listed below; this manifest is excluded from its own hash list.",
+  "checks": {
+    "absolute_local_paths": "PASS",
+    "credentials": "PASS",
+    "code_comment": "PASS",
+    "duplicate_files": "PASS",
+    "complete_paper_implementation": "BLOCKED",
+    "full_real_data_experiment": "BLOCKED",
+    "source_fidelity": "BLOCKED"
+  },
+  "limitations": [
+    "Pattern scans do not prove absence of all private information or logical duplication.",
+    "Two official rice image/mask pairs were checked; the complete archive and paper-specific grade labels and split were not verified.",
+    "See the verification report for the scope of checks."
+  ],
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "91dcef6ce0ce13a324bc7fd38c3fb5e3217bc46f162a10217c8623a321013d5d",
+      "bytes": 4809
+    },
+    {
+      "file": "claim_to_code.json",
+      "sha256": "d53b7a12746d8d4d8fc3d414688e5a03f59edda0dea7c5bee44249e106e8d838",
+      "bytes": 5668
+    },
+    {
+      "file": "code/leap/__init__.py",
+      "sha256": "57650d030e185b6876bcf8955f8c1540e5c494cc9f527b644ab5e8d9fbc0535f",
+      "bytes": 630
+    },
+    {
+      "file": "code/leap/data.py",
+      "sha256": "2ba98329f850cc42e16fe1c5115cd9b318f2446e9c096eb665bf6dfea394e59a",
+      "bytes": 2670
+    },
+    {
+      "file": "code/leap/intervals.py",
+      "sha256": "05f084b8b8be1b7b2761db32a37af6965fdf010e3321c9a8d590a751c80c971e",
+      "bytes": 1526
+    },
+    {
+      "file": "code/leap/metrics.py",
+      "sha256": "60682a02e423c15401c82c7c9b4d4d82aaeaf12557d07f84b53dcb14f6b0e48e",
+      "bytes": 2165
+    },
+    {
+      "file": "code/leap/model.py",
+      "sha256": "e8818e1db3ba4404073ce153315647d76d07bb46a78849283a81ef5afe8507fe",
+      "bytes": 3627
+    },
+    {
+      "file": "code/leap/rice.py",
+      "sha256": "c17ed39ae1779be3932ca76266ccfffca2298693acce6d5b03a2bf5b18a7074e",
+      "bytes": 5269
+    },
+    {
+      "file": "code/leap/training.py",
+      "sha256": "a3e6228b85452a27983a03e7a2cefcb1b9606ee2c83a330c604ac76493cba4cc",
+      "bytes": 2681
+    },
+    {
+      "file": "code/requirements.txt",
+      "sha256": "a6da1b8c334766d083a79f32331dcbcbb258e586be58a3caf139c7a964fb73c4",
+      "bytes": 21
+    },
+    {
+      "file": "dataset_urls.txt",
+      "sha256": "de6a2f3b5f5d3e5c6e4d0c8da91c40e073fb0a1e2e7ef92cbfc688ee5c89a8a4",
+      "bytes": 171
+    },
+    {
+      "file": "usage.txt",
+      "sha256": "caab2311210d3f19fd6e66f889fcf893f255e55b3eaf27308b5a4a40a77c756e",
+      "bytes": 2884
+    },
+    {
+      "file": "verification_report.json",
+      "sha256": "6c41c0da664917e693d28f1d31c879110e7bccafb835efb077ef9142a3057326",
+      "bytes": 4117
+    }
+  ]
+}

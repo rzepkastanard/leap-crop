@@ -1,0 +1,17 @@
+Open-Vocabulary Multispectral Crop Disease Detection and Severity Grading via Vision-Language Priors and Reinforcement-Learned Band Selection
+
+This directory contains partial research components and verification material. It is not the complete LEAP method. The frozen towers, text prototypes, reinforcement learning, acquisition rollout, pattern merging and conformal calibration are not supplied. No field performance or coverage guarantee has been established.
+
+Install the dependencies in code/requirements.txt before using the data and model modules.
+
+RiceBLBDataset in leap.rice reads the official D1 directory with train, val and test images and matching train_labels, val_labels and test_labels. Images are image_patch_<number>.tif and labels are label_patch_<number>.tif. The five channels are blue, green, red, red-edge and near infrared. The returned mask is the original segmentation map: 0 unlabeled, 1 other, 2 low-severity, 3 high-severity and 4 healthy. It is not a patch-level ordinal grade. D2 and D3 include derived vegetation-index channels and are not accepted as D1.
+
+RiceBLBOrdinalDataset accepts the D1 root, a split, a separately prepared CSV and grade_count. The CSV must contain patch_id and grade, where grade is an integer in 1..K. It selects only listed patches; annotation origin and appropriate scale must be established by the user. No conversion from segmentation masks to ordinal grades is assumed. The explicit dataset may be passed to train_dataset in leap.training. No manuscript partition or severity labels are reconstructed by this interface.
+
+The official source readme lists 1,299 training, 277 validation and 281 test images; the submitted manuscript reports 1,299, 279 and 279. The code preserves the downloaded split and does not assert site separation. Official source: Rice BLB UAV dataset, CC BY 4.0; accompanying article https://doi.org/10.1371/journal.pone.0314535. No third-party data or code is bundled.
+
+The research NPZ reader also accepts patches as finite N,C,H,W arrays, integer grades in 1..K, centres_nm and fwhm_nm arrays. This format and the spatial encoder dimensions are engineering defaults. The training functions do not reproduce a reported experiment.
+
+DiaMOS is an RGB pear dataset with its own annotations, not five-band multispectral data. Its official Zenodo record is listed in dataset_urls.txt; no dataset-specific reader has been validated. The four-band rice and wheat source datasets, their conversions and manuscript splits remain unavailable or unverified.
+
+The individual shortest intervals can fail to be nested. The diagnostic is not a coverage guarantee and no conformal calibration is performed. claim_to_code.json gives the paper-to-code audit and the remaining gaps. verification_report.json contains actual test results and unverified work. integrity_manifest.json lists release files and hashes.

@@ -1,0 +1,76 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "verification_scope": "Paper audit and official rice sample data reading and forward checks. Complete paper experiments and coverage guarantees have not been verified.",
+  "checks": [
+    {
+      "name": "paper and provided review audit",
+      "status": "PASS",
+      "detail": "PDF sections, equations, algorithms, training description and metrics reviewed. Supplied review identifies nonnested intervals, incomplete policy specification and numerical inconsistencies."
+    },
+    {
+      "name": "official rice dataset landing page",
+      "status": "PASS",
+      "detail": "The Figshare item identifies the rice BLB UAV resource and CC BY 4.0; two official image and mask pairs were read."
+    },
+    {
+      "name": "full real dataset and independent paper split",
+      "status": "BLOCKED",
+      "detail": "Two official D1 image/mask pairs were read; the full image archive, paper split manifests, site assignments and LEAP ordinal annotations were not verified."
+    },
+    {
+      "name": "full model and reported experiment",
+      "status": "BLOCKED",
+      "detail": "Frozen tower configuration and training integration, policy reward and learning objective, data preprocessing and split manifests, and calibration details are insufficiently specified."
+    },
+    {
+      "name": "coverage guarantee",
+      "status": "BLOCKED",
+      "detail": "Shortest interval sets may not be nested; no validity guarantee is established by the available description."
+    },
+    {
+      "name": "4500 effective lines",
+      "status": "FAIL",
+      "detail": "The Python implementation remains below 4500 effective lines. The minimum has not been met."
+    },
+    {
+      "name": "full-project style, Docker and hardware profile",
+      "status": "NOT_RUN",
+      "detail": "No complete implementation, prescribed environment or 80 GB accelerator was available for those checks."
+    },
+    {
+      "name": "official D1 real sample read and forward",
+      "status": "PASS",
+      "detail": "One official train pair and one test pair were downloaded separately and read: both images have shape 5x256x256, masks 256x256. Original masks contain classes 0 and 1 in the train sample and 0, 1 and 3 in the test sample. A partial model forward produced finite normalized probabilities for both; no test data was used for optimization."
+    },
+    {
+      "name": "real-data ordinal loss and optimization",
+      "status": "BLOCKED",
+      "detail": "The official mask labels are segmentation categories, not the required per-patch ordered grades. No verified LEAP grade annotations were obtained."
+    },
+    {
+      "name": "DiaMOS source metadata",
+      "status": "PASS",
+      "detail": "Official Zenodo record identifies RGB pear images and CC BY 4.0. The 13.1 GB archive and annotation format were not downloaded or checked."
+    },
+    {
+      "name": "other paper datasets",
+      "status": "BLOCKED",
+      "detail": "Four-band rice, wheat and auxiliary dataset files and paper-specific labels or splits were not verified; no dataset-specific implementation is claimed."
+    },
+    {
+      "name": "training and parameter update with paper data",
+      "status": "BLOCKED",
+      "detail": "Verified patch-level ordinal labels and paper split manifests are unavailable."
+    },
+    {
+      "name": "retained automated test suite",
+      "status": "NOT_RUN",
+      "detail": "No automated test files are included in the current release."
+    }
+  ],
+  "conflicts": [
+    "The supplied PDF Table SD4 reports 394.1M frozen parameters without tower identities. A separately modified source file instead names CLIP ViT-L/14 and reports 427.5M; the PDF is the selected paper and the newer source cannot silently replace it.",
+    "The PDF reports incomplete training details and does not provide a complete architectural and policy specification.",
+    "The official five-band source readme lists 1299/277/281 train/validation/test samples; the manuscript reports 1299/279/279. The implementation retains the supplied split and does not infer paper-specific site separation."
+  ]
+}

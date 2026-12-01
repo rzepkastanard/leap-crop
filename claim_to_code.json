@@ -1,0 +1,104 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "reference": "Provided manuscript PDF, 31 pages; references are to that PDF, not the separately modified source files.",
+  "entries": [
+    {
+      "claim": "Five sensor bands centred at 450, 560, 650, 730 and 840 nm with half-widths 16, 16, 16, 16 and 26 nm",
+      "location": "Section 3.1, page 3",
+      "code": "code/leap/data.py:FIVE_BAND",
+      "status": "PASS",
+      "note": "The reader records full widths at half maximum, twice the reported half-widths."
+    },
+    {
+      "claim": "Shared wavelength-conditioned patch embedding and subset encoding",
+      "location": "Section 3.2, pages 3–5",
+      "code": "code/leap/model.py:WavelengthPatchEncoder",
+      "status": "NOT_RUN",
+      "note": "Shared per-band convolution, coordinate MLP and masked pooling are explicit engineering defaults. The manuscript omits enough specification to establish architectural identity, and the frozen towers and detector identifier are absent."
+    },
+    {
+      "claim": "Four-slot text composition and frozen towers",
+      "location": "Sections 3.2 and 4.4",
+      "code": null,
+      "status": "BLOCKED",
+      "note": "Model release, slot weights, projections and integration with the towers are not specified in the supplied PDF."
+    },
+    {
+      "claim": "Band adaptation",
+      "location": "Section 3.3, Algorithm 2",
+      "code": null,
+      "status": "BLOCKED",
+      "note": "Algorithm branches lack a complete mapping for replication, averaging, and index channels."
+    },
+    {
+      "claim": "Cumulative-link probabilities with ordered thresholds",
+      "location": "Section 3.4, page 5",
+      "code": "code/leap/model.py:CumulativeLink",
+      "status": "NOT_RUN",
+      "note": "The logistic cumulative-link structure is implemented with ordered thresholds. Feature dimension and parameterization are engineering defaults; image-text conditioning is absent. No retained verification script is provided."
+    },
+    {
+      "claim": "Shortest contiguous ordinal interval with leftmost tie-breaking",
+      "location": "Equation 1, page 5",
+      "code": "code/leap/intervals.py:shortest_interval",
+      "status": "NOT_RUN",
+      "note": "The implementation searches contiguous intervals and breaks ties by the left endpoint. No retained verification script is provided."
+    },
+    {
+      "claim": "Conformity scores and weighted pattern-based quantile",
+      "location": "Equation 2 and Algorithm 3, pages 5–6",
+      "code": null,
+      "status": "BLOCKED",
+      "note": "The shortest-interval family is not necessarily nested; the supplied reviewer document raises the same issue. Propensity weights, merge rule and finite-sample quantile convention are insufficiently specified. No coverage guarantee is claimed."
+    },
+    {
+      "claim": "Query-conditioned margin reward, learned policy, and budgeted stopping",
+      "location": "Section 3.5 and Algorithms 1 and 4",
+      "code": null,
+      "status": "BLOCKED",
+      "note": "Policy architecture, training objective, reward scaling and held-out threshold selection are not sufficiently specified in the provided PDF."
+    },
+    {
+      "claim": "Data partition and unseen-pathogen protocol",
+      "location": "Section 4.1 and supplementary Table SD1",
+      "code": "code/leap/rice.py:RiceBLBDataset and RiceBLBOrdinalDataset; code/leap/data.py:PatchDataset",
+      "status": "BLOCKED",
+      "note": "Official D1 five-band TIFF and pixel mask pairs can be read; two official samples were checked. Patch-level grades must come from a separate explicit CSV. The manuscript-specific site and withheld-pathogen splits and other dataset conversions remain unavailable."
+    },
+    {
+      "claim": "Exact accuracy, off-by-one accuracy, quadratic weighted kappa, ordinal MAE and macro F1",
+      "location": "Section 4.2",
+      "code": "code/leap/metrics.py:ordinal_metrics",
+      "status": "NOT_RUN",
+      "note": "Small hand-calculated examples tested; macro F1 averages over all K supplied classes. Spearman and rare-to-common recovery are not implemented. No retained verification script is provided."
+    },
+    {
+      "claim": "Coverage and interval size",
+      "location": "Section 4.2",
+      "code": "code/leap/metrics.py:interval_metrics",
+      "status": "NOT_RUN",
+      "note": "Empirical coverage and inclusive mean size are implemented. Pattern stratification must be performed externally. No retained verification script is provided."
+    },
+    {
+      "claim": "AdamW, cosine schedule, batch 32, mixed bfloat16 on one 80 GB accelerator, two peak learning rates",
+      "location": "Section 4.4 and Table SD4",
+      "code": "code/leap/training.py:train",
+      "status": "NOT_RUN",
+      "note": "The minimal CPU training function supports AdamW and cosine scheduling, with explicit options. It does not claim the reported training profile, mixed precision, two optimizer groups or stage-two calibration."
+    },
+    {
+      "claim": "Reported recognition, calibration, ablation and transfer results",
+      "location": "Sections 5 and supplementary tables",
+      "code": null,
+      "status": "BLOCKED",
+      "note": "No reported experiment was rerun, and no measured manuscript result is asserted."
+    },
+    {
+      "claim": "Official five-band rice input and segmentation labels",
+      "location": "Section 4.1 and the source dataset record",
+      "code": "code/leap/rice.py:RiceBLBDataset",
+      "status": "PASS",
+      "note": "Official train patch 0 and test patch 3 were read with original pixel labels. The full dataset, site metadata and patch-level severity grades were not validated."
+    }
+  ]
+}
